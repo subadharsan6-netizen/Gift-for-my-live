@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Lakshmi Priya ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(1);}
+  100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 2.5rem;
+}
+
+/* Countdown */
+#countdown {
+  font-size: 1.4rem;
+  margin: 15px 0;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+}
+
+.gallery img {
+  width: 45%;
+  max-width: 200px;
+  border-radius: 15px;
+}
+
+/* Love Letter */
+.letter {
+  background: rgba(255,255,255,0.2);
+  margin: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4e50;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+@media(max-width:600px){
+  h1 {font-size: 2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Add your song file -->
+<audio autoplay loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<h1>Happy Birthday Lakshmi Priya ❤️</h1>
+
+<div id="countdown"></div>
+
+<!-- 📸 Add your photos -->
+<div class="gallery">
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+  <img src="photo3.jpg">
+  <img src="photo4.jpg">
+</div>
+
+<!-- 💌 Love Letter -->
+<div class="letter">
+  <h2>💌 For You, Lakshmi Priya</h2>
+  <p>
+    My dearest Lakshmi Priya ❤️,<br><br>
+    From the day you came into my life, everything became brighter and more meaningful.
+    Your smile melts my heart, and your love gives me strength every day 💖<br><br>
+    
+    On your special day, I just want to say…  
+    You are my happiness, my safe place, and my forever 🥺❤️<br><br>
+    
+    I promise to always stand by you, love you, and make you smile no matter what 💕<br><br>
+    
+    Happy Birthday, my love 🎂👑  
+    I love you endlessly ❤️
+  </p>
+
+  <button onclick="showSurprise()">Click Me 🎁</button>
+</div>
+
+<script>
+// 🎁 Surprise
+function showSurprise(){
+  alert("Lakshmi Priya ❤️ You are my forever 🥺💖");
+}
+
+// 🎂 Countdown (June 4, 2026)
+const birthday = new Date("June 4, 2026 00:00:00").getTime();
+
+setInterval(function(){
+  const now = new Date().getTime();
+  const gap = birthday - now;
+
+  const d = Math.floor(gap / (1000*60*60*24));
+  const h = Math.floor((gap % (1000*60*60*24)) / (1000*60*60));
+  const m = Math.floor((gap % (1000*60*60)) / (1000*60));
+  const s = Math.floor((gap % (1000*60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    "⏳ Countdown to your special day: " + d + "d " + h + "h " + m + "m " + s + "s 💖";
+},1000);
+
+// 🌹 Floating Hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20+10)+"px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>  
